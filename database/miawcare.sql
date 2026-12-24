@@ -1,13 +1,3 @@
--- =====================================================================
--- FINAL PROJECT LAB DATABASE - MiawCare
--- Sistem Informasi Adopsi Hewan dan Donasi
--- DBMS : PostgreSQL (pgAdmin 4)
---
--- Isi  : 14 tabel, 3 view, 3 stored procedure, 3 trigger, data contoh
--- Cara : buat database "miawcare" -> Query Tool -> buka file ini -> F5
---        (menjalankan ulang file ini akan MERESET semua data)
--- =====================================================================
-
 DROP VIEW IF EXISTS vw_animals, vw_campaign_summary, vw_donation_report CASCADE;
 DROP TABLE IF EXISTS favorites, fund_usages, donations, payment_methods, campaigns,
     adoption_logs, adoptions, animal_health_tags, health_tags, animals,
