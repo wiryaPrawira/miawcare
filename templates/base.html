@@ -1,0 +1,7 @@
+{% import 'ui.html' as ui with context %}<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}{% endblock %} · {{ app_name }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>{% block page %}
+{% set items = [('home','Beranda','home'),('animals','Adopsi','pets'),('campaigns','Donasi','volunteer_activism')] + ([('account','Akun','person')] if user and user.role == 'Customer' else []) %}
+<header class="top"><div class="in"><a class="logo" href="{{ url_for('home') }}"><b>{{ ui.icon('pets') }}</b>{{ app_name }}</a>
+<nav class="menu" aria-label="Menu utama">{% for e, l, i in items %}<a href="{{ url_for(e) }}" class="{{ 'on' if page == e }}">{{ ui.icon(i,'s') }}{{ l }}</a>{% endfor %}</nav>
+{% if user %}<form method="post" action="{{ url_for('logout') }}">{{ ui.csrf_field() }}<button class="btn soft mini">{{ ui.icon('logout','s') }}Keluar</button></form>{% else %}<a class="btn mini" href="{{ url_for('login') }}">Masuk</a>{% endif %}</div></header>
+<main class="pub">{{ ui.flashes() }}{% block content %}{% endblock %}</main>
+<nav class="tabbar" aria-label="Menu bawah">{% for e, l, i in items %}<a href="{{ url_for(e) }}" class="{{ 'on' if page == e }}">{{ ui.icon(i) }}{{ l }}</a>{% endfor %}</nav>{% endblock %}</body></html>
